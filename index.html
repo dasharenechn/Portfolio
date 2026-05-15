@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dasha Rene Theodore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f7f3ee;
+      --ink: #1a1610;
+      --blush: #e8c4b0;
+      --rose: #c4715a;
+      --gold: #c9a84c;
+      --cream: #fdf8f2;
+      --muted: #8a7968;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACKGROUND TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(200,168,120,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(196,113,90,0.10) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative; z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      gap: 48px;
+      margin-bottom: 64px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .avatar {
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--cream);
+      letter-spacing: -1px;
+      box-shadow: 0 8px 32px rgba(196,113,90,0.25);
+    }
+
+    .avatar-ring {
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold);
+      opacity: 0.6;
+      animation: spin 18s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-text { padding-top: 8px; }
+
+    .grade-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: rgba(196,113,90,0.10);
+      border: 1px solid rgba(196,113,90,0.25);
+      border-radius: 20px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .name span { color: var(--rose); font-style: italic; }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 380px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 48px 0 40px;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--blush), transparent); }
+    .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* ── CARDS GRID ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(196,113,90,0.12);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .card-label {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    /* ── HOBBIES PILLS ── */
+    .hobbies {
+      animation: fadeUp 1s 0.3s ease both;
+      margin-bottom: 48px;
+    }
+
+    .pills {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+
+    .pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--cream);
+      border: 1px solid rgba(201,168,76,0.22);
+      border-radius: 40px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .pill:hover {
+      background: var(--blush);
+      transform: scale(1.04);
+    }
+
+    .pill-icon { font-size: 16px; }
+
+    /* ── BROTHER CARD ── */
+    .family {
+      animation: fadeUp 1s 0.4s ease both;
+    }
+
+    .brother-card {
+      background: linear-gradient(135deg, #fff8f0, var(--cream));
+      border: 1px solid rgba(196,113,90,0.2);
+      border-radius: 20px;
+      padding: 28px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brother-avatar {
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #aad4e8, #7ab8d4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(122,184,212,0.3);
+    }
+
+    .brother-info .label {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 4px;
+    }
+
+    .brother-info .bname {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; color: var(--ink);
+    }
+
+    .brother-info .btag {
+      font-size: 13px; color: var(--muted); margin-top: 2px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .footer span { color: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .hero { flex-direction: column; gap: 24px; }
+      .avatar { width: 100px; height: 100px; font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="avatar-wrap">
+      <div class="avatar">DR</div>
+      <div class="avatar-ring"></div>
+    </div>
+    <div class="hero-text">
+      <div class="grade-tag">10th Grade Student</div>
+      <h1 class="name">Dasha Rene<br><span>Theodore</span></h1>
+      <p class="tagline">Mathematician. Francophile. Pianist. Dancer. Dreamer.</p>
+    </div>
+  </div>
+
+  <!-- ACADEMICS -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-dot"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="section-title">Academics & Interests</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📐</div>
+      <div class="card-label">Favourite Subject</div>
+      <div class="card-value">Mathematics</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🇫🇷</div>
+      <div class="card-label">Language</div>
+      <div class="card-value">French</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎹</div>
+      <div class="card-label">Instrument</div>
+      <div class="card-value">Piano</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💃</div>
+      <div class="card-label">Art Form</div>
+      <div class="card-value">Dancing</div>
+    </div>
+  </div>
+
+  <!-- HOBBIES -->
+  <div class="hobbies">
+    <p class="section-title">What I Love</p>
+    <div class="pills">
+      <div class="pill"><span class="pill-icon">🔢</span> Solving equations</div>
+      <div class="pill"><span class="pill-icon">🎵</span> Playing piano</div>
+      <div class="pill"><span class="pill-icon">💃</span> Dancing</div>
+      <div class="pill"><span class="pill-icon">🗣️</span> Speaking French</div>
+      <div class="pill"><span class="pill-icon">📚</span> 10th Grade studies</div>
+    </div>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="family">
+    <p class="section-title">Family</p>
+    <div class="brother-card">
+      <div class="brother-avatar">👦</div>
+      <div class="brother-info">
+        <div class="label">Younger Brother</div>
+        <div class="bname">Ryan Israel</div>
+        <div class="btag">My little sidekick 💙</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Made with <span>♥</span> for Dasha Rene Theodore
+  </div>
+
+</div>
+</body>
+</html>
